@@ -1,0 +1,327 @@
+<!-- ----------------------------------------LINK="https://rzp.io/l/zLEJysVsC" ----------------------------------------------------->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="images/logo.png" type="image/png" />
+    <title>HelpingHands | Donate</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <!-- Latest compiled and minified CSS -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
+      integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu"
+      crossorigin="anonymous"
+    />
+
+    <!-- Optional theme -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap-theme.min.css"
+      integrity="sha384-6pzBo3FDv/PJ8r2KRkGHifhEocL+1X2rVCTTkUfGk7/0pbek5mMa1upzvWbrUbOZ"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ----------------------------------------NAVBAR----------------------------------------------------->
+    <nav class="nav nav_top">
+      <div class="logo">
+        <a href="index.html"><img src="images/logo.png" width="250" /></a>
+      </div>
+      <div class="nav_side">
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT US</a>
+        <a href="donate.html">DONATE</a>
+        <a href="contact.html">CONTACT</a>
+      </div>
+    </nav>
+    <!-- --------------------------------------------DONATE----------------------------------------------------->
+    <div class="donate">
+      <div class="donate_container">
+        <h1>Let's Make a Change Together!</h1>
+        <p>
+          The greatest use of a life is to spend it on something that will
+          outlast it.
+        </p>
+        <p class="second">
+          Any help or donation,<br />no matter how big or small,<br />
+          will be whole-heartedly and deeply appreciated.
+        </p>
+
+        <form
+          id="donationForm"
+          style="max-width: 500px; margin: 0 auto; padding: 20px"
+        >
+          <div style="margin-bottom: 15px">
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Your Name"
+              required
+              style="
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                font-family: &quot;Baloo Bhai 2&quot;, cursive;
+              "
+            />
+          </div>
+          <div style="margin-bottom: 15px">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Your Email"
+              required
+              style="
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                font-family: &quot;Baloo Bhai 2&quot;, cursive;
+              "
+            />
+          </div>
+          <div style="margin-bottom: 15px">
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              placeholder="Donation Amount (₹)"
+              min="1"
+              required
+              style="
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                font-family: &quot;Baloo Bhai 2&quot;, cursive;
+              "
+            />
+          </div>
+          <div style="margin-bottom: 15px">
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Message (Optional)"
+              rows="4"
+              style="
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                font-family: &quot;Baloo Bhai 2&quot;, cursive;
+              "
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            style="
+              width: 100%;
+              padding: 12px;
+              background-color: #e94560;
+              color: white;
+              border: none;
+              border-radius: 5px;
+              font-family: &quot;Baloo Bhai 2&quot;, cursive;
+              font-size: 16px;
+              cursor: pointer;
+            "
+          >
+            DONATE NOW
+          </button>
+          <div
+            id="donateResult"
+            class="form-message"
+            aria-live="polite"
+            style="margin-top: 15px; display: none"
+          ></div>
+        </form>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="donationSuccessModal"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="donationSuccessModalLabel"
+    >
+      <div class="modal-dialog" role="document">
+        <div class="modal-content bb-modal-custom">
+          <div class="modal-header bb-modal-header">
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+            <h4 class="modal-title" id="donationSuccessModalLabel">
+              <i class="fa fa-check-circle text-success"></i> Thank You!
+            </h4>
+          </div>
+          <div class="modal-body text-center">
+            <p>Thank you for donating, it means a lot.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- --------------------------------------------FOOTER-------------------------------------------------------->
+    <footer>
+      <div class="pages">
+        <a href="index.html"
+          ><img class="aimg" src="images/logo.png" width="250"
+        /></a>
+        <p>
+          HelpingHands cares for needy children by empowering their caregivers
+          to do their best work, with compassion, grace, integrity and
+          excellence. Our end goal is to support children worldwide and see
+          every child reach the potential that God has for them.
+        </p>
+      </div>
+      <div class="doc">
+        <h3>Navigation</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="donate.html">Donate</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="contact">
+        <h3>Contact Us</h3>
+        <a href="contact" target="_blank"
+          >600089 Ramapuram, Chennai, Tamil Nadu</a
+        >
+        <a href="tel:+919508493060">+91 9508493060</a>
+        <a href="mailto:helpinghands@gmail.com">helpinghands@gmail.com</a>
+      </div>
+      <div class="social">
+        <h3>Support</h3>
+        <p>Help us shape a better future for children all over the world</p>
+        <div class="side_btn">
+          <a href="donate.html">JOIN US TODAY</a>
+        </div>
+      </div>
+      <hr />
+      <p>Copyright &copy; 2024 HelpingHands. All rights reserved.</p>
+    </footer>
+
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script
+      src="https://code.jquery.com/jquery-1.12.4.min.js"
+      integrity="sha384-nvAa0+6Qg9clwYCGGPpDQLVpLNn0fRaROjHqs13t4Ggj3Ez50XnGQqc/r8MhnRDZ"
+      crossorigin="anonymous"
+    ></script>
+    <!-- Latest compiled and minified JavaScript -->
+    <script
+      src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"
+      integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Donation Form Handler -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const donationForm = document.getElementById("donationForm");
+        const donateResult = document.getElementById("donateResult");
+        const donationSuccessModal = document.getElementById(
+          "donationSuccessModal",
+        );
+        if (!donationForm || !donateResult) return;
+
+        const showSuccessPopup = () => {
+          if (window.jQuery && donationSuccessModal) {
+            const $modal = window.jQuery(donationSuccessModal);
+            $modal.modal({
+              backdrop: "static",
+              keyboard: false,
+              show: true,
+            });
+
+            setTimeout(() => {
+              $modal.modal("hide");
+            }, 4000);
+            return;
+          }
+
+          window.alert("Thank you for donating, it means a lot.");
+        };
+
+        const showMessage = (text, success = true) => {
+          donateResult.style.display = "block";
+          donateResult.innerHTML = `<div class="message-tick ${success ? "success" : "error"}">&#10003;</div><span>${text}</span>`;
+          donateResult.classList.add("message-show");
+          setTimeout(() => {
+            donateResult.classList.remove("message-show");
+            setTimeout(() => {
+              donateResult.style.display = "none";
+            }, 300);
+          }, 3000);
+        };
+
+        donationForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(this);
+          const data = Object.fromEntries(formData);
+
+          try {
+            const response = await fetch("http://localhost:3000/api/donate", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(data),
+            });
+
+            if (response.ok) {
+              showSuccessPopup();
+              this.reset();
+            } else {
+              showMessage("Error saving donation", false);
+            }
+          } catch (error) {
+            console.error("Error:", error);
+            showMessage("Server error. Try again.", false);
+          }
+        });
+      });
+    </script>
+
+    <!-- Cursor Effect -->
+    <div class="cursor"></div>
+    <script>
+      const cursor = document.querySelector(".cursor");
+      let mouseX = 0,
+        mouseY = 0;
+      let cursorX = 0,
+        cursorY = 0;
+
+      document.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      function updateCursor() {
+        cursorX += (mouseX - cursorX) * 0.1;
+        cursorY += (mouseY - cursorY) * 0.1;
+
+        cursor.style.left = cursorX - 10 + "px";
+        cursor.style.top = cursorY - 10 + "px";
+
+        requestAnimationFrame(updateCursor);
+      }
+
+      updateCursor();
+    </script>
+  </body>
+</html>

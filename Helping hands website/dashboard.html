@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpingHands Dashboard</title>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Baloo Bhai 2", Arial, sans-serif;
+            background: linear-gradient(180deg, #f3f6fb 0%, #e7edf8 100%);
+            color: #10213e;
+            padding: 24px;
+        }
+
+        .dashboard-shell {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 0 0 20px;
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        .table-card {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            box-shadow: 0 18px 60px rgba(10, 38, 71, 0.12);
+            overflow: hidden;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 680px;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        th {
+            background: #0a2647;
+            color: white;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fbff;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 16px;
+            }
+
+            .table-card {
+                border-radius: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-shell">
+        <h1>Donations Dashboard</h1>
+        <div class="table-card">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Amount (Rs)</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donationTable">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadDonations() {
+            const res = await fetch("http://localhost:3000/api/donations");
+            const data = await res.json();
+            console.log(data);
+
+            const table = document.getElementById("donationTable");
+
+            data.forEach((d) => {
+                const row = `
+                    <tr>
+                        <td>${d.name}</td>
+                        <td>${d.email}</td>
+                        <td>${d.amount}</td>
+                        <td>${new Date(d.date).toLocaleString()}</td>
+                    </tr>
+                `;
+                table.innerHTML += row;
+            });
+        }
+
+        loadDonations();
+    </script>
+</body>
+</html>
